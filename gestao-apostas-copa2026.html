@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Gestão de Apostas - Copa do Mundo 2026</title>
+<style>
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,sans-serif;max-width:900px;margin:40px auto;padding:20px;color:#37352f;line-height:1.6}
+h1{font-size:2.2em;border-bottom:3px solid #2ecc71;padding-bottom:10px}
+h2{font-size:1.5em;margin-top:40px;color:#1a5d3a}
+h3{color:#444}
+.callout{background:#eafaf1;border-left:4px solid #2ecc71;padding:14px 18px;border-radius:6px;margin:16px 0}
+.warning{background:#fef6e7;border-left:4px solid #f5a623;padding:14px 18px;border-radius:6px;margin:16px 0}
+table{border-collapse:collapse;width:100%;margin:16px 0;font-size:0.92em}
+th,td{border:1px solid #e0e0e0;padding:8px 10px;text-align:left}
+th{background:#2ecc71;color:#fff}
+tr:nth-child(even){background:#f7f9f9}
+.banca{background:#1a5d3a;color:#fff;padding:20px;border-radius:10px;text-align:center;margin:20px 0}
+.banca .num{font-size:2em;font-weight:bold}
+code{background:#f1f1f1;padding:2px 6px;border-radius:4px}
+ul{margin:8px 0}
+</style>
+</head>
+<body>
+
+<h1>🏆 Gestão de Apostas — Copa do Mundo 2026</h1>
+
+<div class="banca">
+  <div>Banca Inicial</div>
+  <div class="num">R$ 1.500,00</div>
+</div>
+
+<div class="callout">
+<strong>Como usar este template:</strong>
+<ul>
+<li>Duplique esta página no seu Notion (⋯ → Duplicate)</li>
+<li>Atualize a "Banca Inicial" na tabela de Configuração sempre que fizer aporte/retirada</li>
+<li>Cada linha do Registro = uma aposta. Preencha "Valor (R$)" e "Resultado" — o restante é calculado manualmente por enquanto (Notion free não tem fórmulas entre páginas, mas dentro da tabela funciona)</li>
+<li>Use a coluna "Unidade (%)" para registrar o tamanho da entrada (1%, 1.5%, 0.5%...)</li>
+</ul>
+</div>
+
+<h2>⚙️ 1. Configuração da Banca</h2>
+<table>
+<tr><th>Campo</th><th>Valor</th></tr>
+<tr><td>Banca Inicial</td><td>R$ 1.500,00</td></tr>
+<tr><td>Banca Atual</td><td>R$ 1.500,00</td></tr>
+<tr><td>1% da Banca</td><td>R$ 15,00</td></tr>
+<tr><td>Unidade Padrão</td><td>1% (R$ 15,00)</td></tr>
+<tr><td>Stop Loss Diário</td><td>-3% da banca</td></tr>
+<tr><td>Meta de Yield</td><td>+10% no ciclo da Copa</td></tr>
+</table>
+
+<div class="warning">
+<strong>Tabela de Referência Rápida — Tamanho da Entrada</strong><br>
+Conforme a banca for variando, recalcule estes valores e copie para o registro.
+</div>
+
+<table>
+<tr><th>% da Banca</th><th>Valor (banca R$1.500)</th><th>Quando usar</th></tr>
+<tr><td>0.5%</td><td>R$ 7,50</td><td>Apostas especulativas / baixa confiança</td></tr>
+<tr><td>1%</td><td>R$ 15,00</td><td>Entrada padrão</td></tr>
+<tr><td>1.5%</td><td>R$ 22,50</td><td>Setup com confluência forte</td></tr>
+<tr><td>2%</td><td>R$ 30,00</td><td>Alta convicção (uso raro)</td></tr>
+</table>
+
+<h2>📋 2. Registro de Apostas</h2>
+<p>Crie esta tabela como um <strong>Database (Table)</strong> no Notion com as colunas abaixo. Sugestão de tipo de propriedade entre parênteses.</p>
+
+<table>
+<tr><th>Coluna</th><th>Tipo (Notion)</th><th>Descrição</th></tr>
+<tr><td>Data</td><td>Date</td><td>Data do jogo/aposta</td></tr>
+<tr><td>Evento</td><td>Text</td><td>Ex: Brasil x Argentina</td></tr>
+<tr><td>Mercado</td><td>Select</td><td>Resultado Final, Over/Under, Ambas Marcam, Handicap, Outro</td></tr>
+<tr><td>Seleção</td><td>Text</td><td>O que você apostou (ex: Brasil vence, Over 2.5)</td></tr>
+<tr><td>Odd</td><td>Number</td><td>Odd contratada</td></tr>
+<tr><td>Unidade (%)</td><td>Select</td><td>0.5% / 1% / 1.5% / 2%</td></tr>
+<tr><td>Valor Apostado (R$)</td><td>Number (formato moeda)</td><td>Valor em reais da entrada</td></tr>
+<tr><td>Casa de Apostas</td><td>Select</td><td>Bet365, Betano, KTO, Pinnacle, etc.</td></tr>
+<tr><td>Link da Aposta</td><td>URL</td><td>Link do bilhete/cupom (se houver)</td></tr>
+<tr><td>Status</td><td>Select</td><td>Pendente / Green / Red / Reembolso / Void</td></tr>
+<tr><td>Retorno (R$)</td><td>Number</td><td>Valor total retornado (se Green)</td></tr>
+<tr><td>Lucro/Prejuízo (R$)</td><td>Formula</td><td><code>if(prop("Status")=="Green", prop("Retorno (R$)") - prop("Valor Apostado (R$)"), if(prop("Status")=="Red", -prop("Valor Apostado (R$)"), 0))</code></td></tr>
+<tr><td>Unidades (Resultado)</td><td>Formula</td><td><code>prop("Lucro/Prejuízo (R$)") / 15</code> (ajuste 15 para 1% da sua banca atual)</td></tr>
+<tr><td>Confiança</td><td>Select</td><td>Baixa / Média / Alta</td></tr>
+<tr><td>Análise/Justificativa</td><td>Text</td><td>Por que entrou nessa aposta</td></tr>
+<tr><td>Lição</td><td>Text</td><td>O que aprendeu, erro ou acerto a repetir</td></tr>
+</table>
+
+<h3>Exemplo de linhas preenchidas</h3>
+<table>
+<tr><th>Data</th><th>Evento</th><th>Seleção</th><th>Odd</th><th>Unid.</th><th>Valor</th><th>Casa</th><th>Status</th><th>Retorno</th><th>L/P</th></tr>
+<tr><td>11/06/2026</td><td>Brasil x Croácia</td><td>Brasil vence</td><td>1.85</td><td>1%</td><td>R$ 15,00</td><td>Bet365</td><td>Green</td><td>R$ 27,75</td><td>+R$ 12,75</td></tr>
+<tr><td>11/06/2026</td><td>França x Polônia</td><td>Over 2.5 gols</td><td>2.10</td><td>1.5%</td><td>R$ 22,50</td><td>Betano</td><td>Red</td><td>R$ 0,00</td><td>-R$ 22,50</td></tr>
+</table>
+
+<h2>📊 3. Painel de Performance (Views sugeridas)</h2>
+<ul>
+<li><strong>View "Resumo do Ciclo":</strong> Soma de Lucro/Prejuízo, contagem de Green/Red, taxa de acerto (%)</li>
+<li><strong>View "Por Mercado":</strong> Group by "Mercado" para ver onde você performa melhor</li>
+<li><strong>View "Por Casa de Apostas":</strong> Group by "Casa de Apostas" para comparar odds médias</li>
+<li><strong>View "Linha do Tempo":</strong> Timeline por Data para acompanhar evolução da banca</li>
+</ul>
+
+<h2>📈 4. Evolução da Banca</h2>
+<table>
+<tr><th>Data</th><th>Banca Anterior</th><th>Resultado do Dia</th><th>Banca Atual</th><th>Variação (%)</th></tr>
+<tr><td>11/06/2026</td><td>R$ 1.500,00</td><td>-R$ 9,75</td><td>R$ 1.490,25</td><td>-0.65%</td></tr>
+</table>
+
+<div class="callout">
+<strong>Dica:</strong> Atualize esta tabela diariamente ou após cada rodada de jogos. Assim você visualiza claramente o crescimento (ou drawdown) da banca ao longo da Copa.
+</div>
+
+<h2>🧠 5. Regras de Gestão (Banca Management)</h2>
+<ul>
+<li>Nunca apostar mais que <strong>2% da banca</strong> em uma única seleção</li>
+<li>Stop diário: se perder <strong>3% da banca em um dia</strong>, parar de apostar</li>
+<li>Reavaliar tamanho de unidade (1% em R$) a cada <strong>10 apostas</strong> ou variação relevante da banca</li>
+<li>Registrar SEMPRE a "Lição", mesmo em apostas Green — o objetivo é repetir processo, não sorte</li>
+<li>Evitar "perseguir prejuízo" (tilt) — dobrar valor após Red é proibido</li>
+</ul>
+
+<h2>🔗 6. Casas de Apostas Utilizadas</h2>
+<table>
+<tr><th>Casa</th><th>Link</th><th>Observações</th></tr>
+<tr><td>Bet365</td><td><a href="#">link</a></td><td>Boas odds em mercados principais</td></tr>
+<tr><td>Betano</td><td><a href="#">link</a></td><td></td></tr>
+<tr><td>KTO</td><td><a href="#">link</a></td><td></td></tr>
+<tr><td>Pinnacle</td><td><a href="#">link</a></td><td>Melhores odds, sem limites de stake</td></tr>
+</table>
+
+</body>
+</html>
